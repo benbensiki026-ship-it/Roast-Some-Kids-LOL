@@ -1,0 +1,168 @@
+-- 🔥 Savage Roast GUI Mega Pack 🔥
+-- Fully functional, draggable, generate & copy roasts
+-- 80+ roast lines included
+
+local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+
+-- Mega Roast List
+local Roasts = {
+    "You talk big for someone who still loses to obby checkpoints and blames it on lag every single time.",
+    "Your entire personality is just spamming the same emote hoping somebody thinks you’re funny.",
+    "You have the energy of a tutorial NPC that nobody listens to and everyone skips through.",
+    "You’re the type of player who buys gamepasses just to still get clapped by default players.",
+    "Every time you try to sound tough in chat, it looks like autocorrect gave up on you.",
+    "You move like your WiFi is powered by a toaster and a single potato battery.",
+    "You’ve been online for hours and still haven’t done anything worth remembering.",
+    "Your best comeback is repeating what someone else already said, but worse.",
+    "You flex in Roblox like it means anything, but you’re broke in both games and real life.",
+    "If skill was measured in Roblox, you’d be running a negative balance every match.",
+    "The only thing consistent about you is how mid you are in every single game you touch.",
+    "Even Bacon hairs are making you look like a side character nobody asked for.",
+    "You play like the tutorial boss that even first-time players beat on accident.",
+    "Every time you spawn, the server quality drops like you’re carrying lag on your back.",
+    "You type paragraphs in chat but still take L’s like it’s part of your daily quest.",
+    "You try so hard to look cool in-game, but even the background scenery has more drip than you.",
+    "Your whole playstyle screams participation trophy and nothing else.",
+    "The most damage you’ve ever done in a game is probably to your own ego.",
+    "You’ve peaked at failing tycoons and rage quitting in obbies.",
+    "You sound like the kind of person who would lose in a 1v1 against the lobby dummy.",
+    "You get excited over beginner obbies and treat them like they’re speedruns.",
+    "Your strategies are copied from tutorial videos and fail every time.",
+    "You act like a pro but still get outsmarted by every random new player.",
+    "Every game you join instantly feels more average because of your presence.",
+    "You try to roast others but can’t even come up with one original insult.",
+    "Even the NPCs in Roblox are shaking their heads at how mid you are.",
+    "Your avatar looks like you picked the first template you saw and never customized it.",
+    "You brag about stats that don’t matter and pretend they make you relevant.",
+    "You spend hours on Roblox and accomplish less than someone playing for five minutes.",
+    "The only thing consistent about you is taking L’s in every possible scenario.",
+    "You say you’re unstoppable but get carried by random luck more than skill.",
+    "You talk a big game but fold immediately when anyone challenges you.",
+    "You treat beginner mistakes like they’re failures in competitive esports.",
+    "You think flexing in chat will earn respect, but it just earns eye rolls.",
+    "Even your friends avoid teaming with you because you bring everyone down.",
+    "You rage quit so often that the servers know your name before you join.",
+    "You try to look intimidating but end up looking like a lost NPC.",
+    "Your sense of timing is so off, you’d fail a tutorial level against AI.",
+    "You buy game passes thinking it will help, but you still lose every fight.",
+    "You claim to be strategic but can’t even complete the tutorial properly.",
+    "You’re the definition of mid energy in every single game you play.",
+    "You try to be funny in chat but come across as cringe every single time.",
+    "Even the bots are outperforming you in basic challenges.",
+    "You think your avatar makes a statement but it just screams ‘default template’.",
+    "Your leaderboard rank is a joke compared to how much you talk.",
+    "You get carried by other players and still act like it’s skill.",
+    "You treat minor achievements like they’re legendary milestones.",
+    "Your build choices are questionable and your design sense is nonexistent.",
+    "You run like you’re being chased by invisible forces, even in free movement games.",
+    "You try to join clans for respect but immediately get kicked.",
+    "Even Roblox YouTubers laugh at how mid your gameplay is.",
+    "You mimic other players’ moves but fail at executing them correctly.",
+    "You claim to be unstoppable but can’t beat basic AI enemies.",
+    "You overcomplicate simple tasks and fail anyway.",
+    "You brag about wins that were clearly handed to you by luck.",
+    "You think strategy is copying others, but it just exposes your weakness.",
+    "You think your chat presence makes you famous, but it just makes you annoying.",
+    "You always pick the overpowered weapons and still die first.",
+    "You underestimate beginner players and end up losing badly.",
+    "Even the servers seem slower when you join, probably in sympathy.",
+    "You treat tutorials like optional, then complain about losing.",
+    "You talk about skill but never put in the effort to learn properly.",
+    "You complain about others’ luck but your failures are 100% your own fault.",
+    "You act like your moves are calculated but they’re just random guesses.",
+    "You try to show off but it’s more embarrassing than impressive.",
+    "You follow trends thinking it makes you relevant but it doesn’t.",
+    "You act like a veteran but can’t handle basic mechanics.",
+    "Even your avatar animations are out of sync with real skill.",
+    "You treat every game like it’s life or death and fail both.",
+    "You overestimate yourself constantly and get reminded of reality fast.",
+    "You rely on glitches and exploits because skill isn’t in your vocabulary.",
+    "You claim leadership but can’t lead yourself to victory.",
+    "You rush into battles without thinking and get demolished.",
+    "You try to intimidate others but look like a scared rookie.",
+    "You think achievements define you but everyone sees your failures first.",
+    "Your confidence is higher than your actual gameplay skills.",
+    "Even your pets perform better than you in minigames.",
+    "You treat basic obstacles like complex challenges and fail every time.",
+    "You rely on luck, but when it runs out, you crumble.",
+    "You think RNG favors you, but it’s actually pitying you.",
+    "You try to strategize but always forget the basics.",
+    "You complain about server balance but you’re the imbalance.",
+    "Your gameplay is like watching someone learn for the first time, endlessly.",
+    "You try to flex but your actions contradict your words every time.",
+    "You brag about minor achievements as if they’re legendary.",
+    "You overcomplicate situations and fail in the simplest scenarios.",
+    "You rely on others to carry you, and it’s obvious to everyone.",
+    "Even in casual matches, your mistakes are unforgettable.",
+    "You act confident but crumble at the smallest challenge.",
+    "Your reputation is built on exaggeration, not results.",
+    "You try to appear dominant but you’re the textbook definition of mid.",
+    "You think persistence is skill, but persistence without results is pointless.",
+    "Even first-time players surpass you in skill and efficiency.",
+    "You brag about experience but forget that execution matters more than time spent."
+}
+
+-- Create GUI
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game:GetService("CoreGui")
+
+local Frame = Instance.new("Frame")
+Frame.Size = UDim2.new(0, 450, 0, 300)
+Frame.Position = UDim2.new(0.5, -225, 0.5, -150)
+Frame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+Frame.Active = true
+Frame.Draggable = true
+Frame.Parent = ScreenGui
+
+local Title = Instance.new("TextLabel")
+Title.Text = "🔥 Savage Roast Generator 🔥"
+Title.Size = UDim2.new(1, 0, 0, 30)
+Title.Position = UDim2.new(0,0,0,0)
+Title.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.Font = Enum.Font.SourceSansBold
+Title.TextSize = 18
+Title.Parent = Frame
+
+local RoastBox = Instance.new("TextBox")
+RoastBox.Size = UDim2.new(1, -20, 0, 180)
+RoastBox.Position = UDim2.new(0, 10, 0, 40)
+RoastBox.Text = "Press Generate to get a savage roast..."
+RoastBox.TextWrapped = true
+RoastBox.ClearTextOnFocus = false
+RoastBox.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+RoastBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+RoastBox.Font = Enum.Font.SourceSans
+RoastBox.TextSize = 16
+RoastBox.MultiLine = true
+RoastBox.Parent = Frame
+
+local GenerateBtn = Instance.new("TextButton")
+GenerateBtn.Text = "Generate Roast"
+GenerateBtn.Size = UDim2.new(0.5, -15, 0, 40)
+GenerateBtn.Position = UDim2.new(0, 10, 0, 235)
+GenerateBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+GenerateBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+GenerateBtn.Font = Enum.Font.SourceSansBold
+GenerateBtn.TextSize = 16
+GenerateBtn.Parent = Frame
+
+local CopyBtn = Instance.new("TextButton")
+CopyBtn.Text = "Copy Roast"
+CopyBtn.Size = UDim2.new(0.5, -15, 0, 40)
+CopyBtn.Position = UDim2.new(0.5, 5, 0, 235)
+CopyBtn.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+CopyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyBtn.Font = Enum.Font.SourceSansBold
+CopyBtn.TextSize = 16
+CopyBtn.Parent = Frame
+
+-- Button functionality
+GenerateBtn.MouseButton1Click:Connect(function()
+    RoastBox.Text = Roasts[math.random(1, #Roasts)]
+end)
+
+CopyBtn.MouseButton1Click:Connect(function()
+    setclipboard(RoastBox.Text)
+end)
